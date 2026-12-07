@@ -1,0 +1,11 @@
+http://192.168.184.11:8001/pasajeros
+{"detail":"Not authenticated"}
+//mi link de mi pajina de juegos utiles
+//http://192.168.184.11:8090/
+
+para ver el sql 
+
+sudo docker exec -it entretenimiento-db psql -U entretenimiento_admin -d entretenimiento_db
+entretenimiento_db=# \dt
+\d tecnicos_mantenimiento ##si se desea ver el que hay dentrod de la tabla 
+http://192.168.184.11:8096/web/#/search?query=let

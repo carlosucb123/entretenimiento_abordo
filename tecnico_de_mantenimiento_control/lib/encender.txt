@@ -1,0 +1,30 @@
+1. En Ubuntu: comprobar Docker
+Abre la terminal de tu máquina virtual y ejecuta:
+sudo systemctl start docker
+
+
+Después:
+cd ~/servidor-juegos
+docker compose up -d
+
+
+Esto inicia los contenedores existentes, sin eliminar los datos.
+2. Comprobar PostgreSQL y los servidores
+Ejecuta:
+docker compose ps
+
+
+Comprueba que los contenedores estén en estado Up, especialmente:
+- entretenimiento-db
+- servidor-musica-web
+- jellyfin_musica
+- game-center
+3. Iniciar FastAPI
+Abre otra terminal de Ubuntu y ejecuta:
+cd ~/api
+.venv/bin/uvicorn main_tecnicos:app --host 0.0.0.0 --port 8001
+
+
+Deberías ver:
+Application startup complete.
+Uvicorn running on http://0.0.0.0:8001

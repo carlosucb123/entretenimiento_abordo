@@ -1,0 +1,201 @@
+ssh -p 2222 carlos-ucb-2@127.0.0.1
+para ver los servicios de docker 
+carlos-ucb-2@telecomunicaciones-tel332:~/servidor-juegos$ docker compose ps
+NAME          IMAGE            COMMAND                  SERVICE       CREATED         STATUS         PORTS
+among-us      node:22-alpine   "docker-entrypoint.s…"   among-us      2 minutes ago   Up 2 minutes   8123/tcp
+game-center   nginx:alpine     "/docker-entrypoint.…"   game-center   2 minutes ago   Up 2 minutes   0.0.0.0:8090->80/tcp, [::]:8090->80/tcp
+carlos-ucb-2@telecomunicaciones-tel332:~/servidor-juegos$ 
+docker compose ps
+
+Juegos estáticos
+
+PVZ, 2048, Angry Birds y otros
+
+
+Among Us
+
+Servidor Node.js interno
+
+carlos-ucb-2@telecomunicaciones-tel332:~$ sudo docker ps
+CONTAINER ID   IMAGE            COMMAND                  CREATED      STATUS         PORTS                                     NAMES
+0fe8e71a0d07   nginx:alpine     "/docker-entrypoint.…"   3 days ago   Up 4 minutes   0.0.0.0:8090->80/tcp, [::]:8090->80/tcp   game-center
+b08740ec6de8   node:22-alpine   "docker-entrypoint.s…"   3 days ago   Up 4 minutes   8123/tcp                                  among-us
+
+Revisé los **Lineamientos del Proyecto Final TEL-223** que adjuntaste. Voy a comparar lo que ya construimos con lo que realmente exige el docente, para identificar qué está logrado, qué está parcialmente logrado y qué falta.
+
+Hay una diferencia importante: no basta con tener una base de datos y una interfaz Flutter. El documento exige una **plataforma de servicios en contenedores**, levantada mediante un solo `compose.yaml`.&#x20;
+
+TEL223 Lineamientos Proyecto Final.pdf
+
+
+
+# **1. ¿Qué has logrado hasta ahora?**
+
+**1. Almacenamiento de Ubuntu**
+
+Logrado
+
+- Disco virtual ampliado a 25 GB.
+- Volumen LVM ampliado a 23 GB.
+- Sistema de archivos `/` ampliado correctamente.
+- 12 GB libres.
+
+  Comprobación: `df -h /` y `sudo lvs`.
+
+  **2. Docker y servidor de juegos**
+
+  Logrado anteriormente
+- Docker instalado.
+- Contenedor `game-center` con Nginx.
+- Contenedor `among-us`.
+- Servidor de juegos disponible en el puerto 8090.
+
+  Se comprobó anteriormente con `sudo docker ps`.
+
+  **3. Aplicación Flutter de pasajeros**
+
+  Parcial
+- Existe una aplicación Flutter.
+- Tiene interfaz de entretenimiento y catálogo de juegos.
+- Falta validar el acceso con la API y los pasajeros autorizados.
+
+  **4. Base de datos PostgreSQL**
+
+  Pendiente de comprobar
+- Diseñamos las tablas que necesitamos.
+- Preparamos una propuesta de configuración Docker.
+- No tengo confirmación de que PostgreSQL se haya iniciado correctamente.
+
+  **5. Interfaz Técnico de Mantenimiento**
+
+  Pendiente
+
+  Todavía no hemos construido la interfaz para registrar y administrar pasajeros.
+
+  **6. Administrador**
+
+  Pendiente
+
+  Falta construir la interfaz para crear y administrar las cuentas de técnicos.
+
+# **2. Comparación con lo que exige el docente**
+
+El documento de TEL-223 pide estos servicios:
+
+| Servicio obligatorio         | Situación actual                                                     |
+| ---------------------------- | -------------------------------------------------------------------- |
+| Nginx como puerta de entrada | Tenemos Nginx para juegos, falta configurarlo como puerta de entrada |
+| DNS interno                  | Pendiente                                                            |
+| Login                        | Pendiente                                                            |
+| Backend propio               | Pendiente de implementar y comprobar                                 |
+| Estado (monitorización)      | Pendiente                                                            |
+| PostgreSQL                   | Pendiente de comprobar                                               |
+| Cliente web                  | Tenemos Flutter, falta conectarlo al backend                         |
+
+Estos siete componentes aparecen expresamente en la página 1 del documento.&#x20;
+
+TEL223 Lineamientos Proyecto Final.pdf
+
+
+
+Además, el docente exige:
+
+- Comunicación HTTP y JSON.
+- Registros de Docker Compose.
+- Matriz de pruebas.
+- README de instalación.
+- Repositorio con los aportes del equipo.&#x20;
+
+  TEL223 Lineamientos Proyecto Final.pdf
+
+
+
+# **3. ¿Cómo comprobamos lo que realmente funciona?**
+
+Vamos a hacer una revisión técnica del servidor antes de seguir programando.
+
+Ejecuta estos comandos en Ubuntu, uno por uno.
+
+**A. Comprobar todos los contenedores**
+
+```
+sudo docker ps -a
+```
+
+**B. Comprobar las imágenes instaladas**
+
+```
+sudo docker images
+```
+
+**C. Comprobar las carpetas del proyecto**
+
+```
+ls -R ~/entretenimiento_abordo
+```
+
+**D. Comprobar si PostgreSQL responde**
+
+```
+sudo docker exec entretenimiento-db pg_isready -U entretenimiento_admin -d entretenimiento_db
+```
+
+Si dice que el contenedor no existe, significa que todavía no tenemos esa instancia creada con ese nombre.
+
+**E. Comprobar los puertos**
+
+```
+sudo ss -tulnp
+```
+
+Con estos resultados podremos elaborar un inventario real, sin dar por terminado algo que todavía no hemos probado.
+
+# **4. ¿Qué vamos a construir para completar el proyecto?**
+
+Esta será nuestra arquitectura final:
+
+**Nginx — puerta de entrada**
+
+portal.equipo.test
+
+**DNS interno**
+
+Nombres de servicios
+
+**Login**
+
+Autenticación
+
+**Backend**
+
+FastAPI
+
+**Estado**
+
+Uptime Kuma
+
+**PostgreSQL**
+
+Administradores · Técnicos · Pasajeros · Juegos
+
+**Cliente web**
+
+Administrador · Técnico de Mantenimiento · Pasajeros
+
+Esta arquitectura deberá coincidir con lo que implementemos y con el diagrama del informe.&#x20;
+
+TEL223 Lineamientos Proyecto Final.pdf
+
+
+
+También tendremos que preparar las once capturas obligatorias, incluyendo servicios en ejecución, cliente web, DNS, login, backend, estado, estructura PostgreSQL y pruebas.&#x20;
+
+TEL223 Lineamientos Proyecto Final.pdf
+
+
+
+# **5. Mi recomendación: qué hacemos ahora**
+
+No comenzaría todavía con las pantallas Flutter. Primero verificaría PostgreSQL y dejaría funcionando la base de datos. Después construiremos la API y las interfaces sobre datos reales.
+
+**Envíame primero las salidas de los cinco comandos del apartado 3.** Con eso te prepararé una lista exacta de lo que está funcionando, lo que falta y el siguiente paso, sin repetir instalaciones ni borrar lo que ya hiciste.

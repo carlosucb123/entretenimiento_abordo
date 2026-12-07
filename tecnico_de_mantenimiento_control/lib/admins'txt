@@ -1,0 +1,51 @@
+INSERT INTO tecnicos_mantenimiento
+(nombre, carnet_identidad, correo, celular, contrasena_hash)
+VALUES
+1. Carlos Fernández
+Campo	Valor
+Nombre	Carlos Fernández
+Celular	70000001
+Correo	carlos.fernandez@test.local
+Contraseña	intranet
+Carnet	TEST-1001
+
+ Copiar credenciales
+2. Ruby Italy
+Campo	Valor
+Nombre	Ruby Italy
+Celular	70000002
+Correo	ruby.italy@test.local
+Contraseña	intranet
+Carnet	TEST-1002
+
+ Copiar credenciales
+3. Daner Adalid
+Campo	Valor
+Nombre	Daner Adalid
+Celular	70000003
+Correo	daner.adalid@test.local
+Contraseña	intranet
+Carnet	TEST-1003
+
+ Copiar credenciales
+//
+//SELECT COUNT(*) AS total_tecnicos
+//FROM tecnicos_mantenimiento;
+//ssh -p 2222 carlos-ucb-2@127.0.0.1
+//sudo docker exec -it entretenimiento-db psql -U entretenimiento_admin -d entretenimiento_db
+//\dt
+//http://192.168.50.11:8001/docs  link para verificar
+http://192.168.184.11:8001/docs#/default/perfil_tecnico_tecnicos_perfil_get
+
+
+///conexión con PostgreSQL. =>sudo docker exec -it entretenimiento-db psql -U entretenimiento_admin -d entretenimiento_db
+n Windows PowerShell
+Abre una ventana nueva y ejecuta:
+ssh -L 5433:172.20.0.2:5432 -p 2222 carlos-ucb-2@127.0.0.1
+1. Añadir las rutas de los catálogos
+En Ubuntu Server abre el archivo:
+nano ~/api/main_tecnicos.py
+revisar las apis
+grep -n "^@app\\." ~/api/main_tecnicos.py
+
+reiniciar la api http://192.168.184.11:8001/docs

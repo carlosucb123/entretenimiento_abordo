@@ -1,0 +1,19 @@
+Nombre: Pasajero Prueba
+
+CI: 70000999
+
+Celular: TEST-9001
+
+nombre: Pasajero Prueba
+
+
+
+numero_celular: TEST-9001
+
+
+
+carnet_identidad: 70000999
+
+
+
+activo: true

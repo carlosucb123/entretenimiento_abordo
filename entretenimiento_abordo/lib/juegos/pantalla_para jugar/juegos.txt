@@ -1,0 +1,184 @@
+
+//final List<Juego> _juegos = const [
+
+  Juego(
+    titulo: 'Plants vs. Zombies',
+    categoriaFiltro: 'Casual',
+    subcategoria: 'ESTRATEGIA · DEFENSA',
+    descripcionCorta: 'Defiende tu jardín de los zombis.',
+    imagen: 'images_entretenimiento_abordo/pvz.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/pvz/',
+  ),
+
+  Juego(
+    titulo: 'Angry Birds',
+    categoriaFiltro: 'Arcade',
+    subcategoria: 'ARCADE · FÍSICA',
+    descripcionCorta: 'Derriba las estructuras.',
+    imagen: 'images_entretenimiento_abordo/angry_birds.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/angry-birds/',
+  ),
+
+  Juego(
+    titulo: '2048 Clásico',
+    categoriaFiltro: 'Puzzle',
+    subcategoria: 'PUZZLE · LÓGICA',
+    descripcionCorta: 'Combina números hasta llegar a 2048.',
+    imagen: 'images_entretenimiento_abordo/2048.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/2048/',
+  ),
+
+  Juego(
+    titulo: 'Pac-Man',
+    categoriaFiltro: 'Casual',
+    subcategoria: 'CASUAL · REFLEJOS',
+    descripcionCorta: 'Come puntos y escapa de los fantasmas.',
+    imagen: 'images_entretenimiento_abordo/pacman.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/pacman/',
+  ),
+
+  Juego(
+    titulo: '5 NOCHES EN LA CAMA DE ALFREDO\'s',
+    categoriaFiltro: 'Casual',
+    subcategoria: 'TERROR · SUPERVIVENCIA',
+    descripcionCorta: 'Sobrevive cinco noches vigilando a los animatrónicos.',
+    imagen: 'images_entretenimiento_abordo/fnaf.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/fnaf/',
+  ),
+
+  Juego(
+    titulo: 'Among Us',
+    categoriaFiltro: 'Casual',
+    subcategoria: 'MULTIJUGADOR · DEDUCCIÓN',
+    descripcionCorta: 'Descubre al impostor y juega con tus amigos.',
+    imagen: 'images_entretenimiento_abordo/among_us.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/among-us/',
+  ),
+
+  Juego(
+    titulo: 'Tetris',
+    categoriaFiltro: 'Puzzle',
+    subcategoria: 'PUZZLE · BLOQUES',
+    descripcionCorta: 'Organiza las piezas y completa líneas.',
+    imagen: 'images_entretenimiento_abordo/tetris.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/tetris/',
+  ),
+
+  Juego(
+    titulo: 'Sudoku',
+    categoriaFiltro: 'Puzzle',
+    subcategoria: 'PUZZLE · NÚMEROS',
+    descripcionCorta: 'Completa la cuadrícula sin repetir números.',
+    imagen: 'images_entretenimiento_abordo/sudoku.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/sudoku/',
+  ),
+
+  Juego(
+    titulo: 'Snake',
+    categoriaFiltro: 'Arcade',
+    subcategoria: 'ARCADE · CLÁSICO',
+    descripcionCorta: 'Controla la serpiente y recoge alimentos.',
+    imagen: 'images_entretenimiento_abordo/snake.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/snake/',
+  ),
+
+  Juego(
+    titulo: 'Buscaminas',
+    categoriaFiltro: 'Puzzle',
+    subcategoria: 'PUZZLE · ESTRATEGIA',
+    descripcionCorta: 'Descubre las casillas sin activar las minas.',
+    imagen: 'images_entretenimiento_abordo/buscaminas.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/buscaminas/',
+  ),
+
+  Juego(
+    titulo: 'Ajedrez',
+    categoriaFiltro: 'Puzzle',
+    subcategoria: 'ESTRATEGIA · MENTE',
+    descripcionCorta: 'Planifica tus movimientos y derrota al rival.',
+    imagen: 'images_entretenimiento_abordo/ajedrez.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/ajedrez/',
+  ),
+
+  Juego(
+    titulo: 'Damas',
+    categoriaFiltro: 'Puzzle',
+    subcategoria: 'ESTRATEGIA · TABLERO',
+    descripcionCorta: 'Captura las fichas del oponente.',
+    imagen: 'images_entretenimiento_abordo/damas.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/damas/',
+  ),
+
+  Juego(
+    titulo: 'Space Invaders',
+    categoriaFiltro: 'Arcade',
+    subcategoria: 'ARCADE · ESPACIAL',
+    descripcionCorta: 'Defiende la Tierra de las invasiones alienígenas.',
+    imagen: 'images_entretenimiento_abordo/space_invaders.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/space-invaders/',
+  ),
+
+  Juego(
+    titulo: 'Breakout',
+    categoriaFiltro: 'Arcade',
+    subcategoria: 'ARCADE · HABILIDAD',
+    descripcionCorta: 'Destruye todos los bloques con una pelota.',
+    imagen: 'images_entretenimiento_abordo/breakout.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/breakout/',
+  ),
+
+  Juego(
+    titulo: 'Flappy Bird',
+    categoriaFiltro: 'Arcade',
+    subcategoria: 'ARCADE · REFLEJOS',
+    descripcionCorta: 'Esquiva los obstáculos y consigue puntos.',
+    imagen: 'images_entretenimiento_abordo/flappy_bird.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/flappy-bird/',
+  ),
+
+  Juego(
+    titulo: 'Fruit Ninja',
+    categoriaFiltro: 'Arcade',
+    subcategoria: 'ACCIÓN · REFLEJOS',
+    descripcionCorta: 'Corta las frutas y evita los obstáculos.',
+    imagen: 'images_entretenimiento_abordo/fruit_ninja.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/fruit-ninja/',
+  ),
+
+  Juego(
+    titulo: 'Subway Surfers',
+    categoriaFiltro: 'Carreras',
+    subcategoria: 'CARRERAS · AVENTURA',
+    descripcionCorta: 'Corre por las vías y esquiva los trenes.',
+    imagen: 'images_entretenimiento_abordo/subway_surfers.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/subway-surfers/',
+  ),
+
+  Juego(
+    titulo: 'Temple Run',
+    categoriaFiltro: 'Carreras',
+    subcategoria: 'CARRERAS · SUPERVIVENCIA',
+    descripcionCorta: 'Escapa mientras recorres antiguos templos.',
+    imagen: 'images_entretenimiento_abordo/temple_run.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/temple-run/',
+  ),
+
+  Juego(
+    titulo: 'Hill Climb Racing',
+    categoriaFiltro: 'Carreras',
+    subcategoria: 'CARRERAS · VEHÍCULOS',
+    descripcionCorta: 'Conduce por terrenos llenos de obstáculos.',
+    imagen: 'images_entretenimiento_abordo/hill_climb.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/hill-climb/',
+  ),
+
+  Juego(
+    titulo: 'Geometry Dash',
+    categoriaFiltro: 'Arcade',
+    subcategoria: 'ARCADE · RITMO',
+    descripcionCorta: 'Supera obstáculos siguiendo el ritmo.',
+    imagen: 'imagenes_juegos/geometry_dash.jpg',
+    urlJuego: 'http://127.0.0.1:8090/demo-juegos/geometry-dash/',
+  ),
+
+];

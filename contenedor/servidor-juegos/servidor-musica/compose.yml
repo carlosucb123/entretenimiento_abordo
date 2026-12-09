@@ -1,0 +1,17 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin_musica
+    expose:
+      - "8096"
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - ./mp3:/media/musica
+    networks:
+      - intranet_net
+    restart: unless-stopped
+
+networks:
+  intranet_net:
+    driver: bridge

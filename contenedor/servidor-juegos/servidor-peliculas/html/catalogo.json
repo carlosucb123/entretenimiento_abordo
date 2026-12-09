@@ -1,0 +1,112 @@
+{
+    "modulo": "peliculas",
+    "version": "1.0",
+    "servidor": {
+        "protocolo": "http",
+        "puerto": 8080,
+        "base_path": "/",
+        "nota": "Sustituir la direccion IP por la direccion accesible del servidor."
+    },
+    "peliculas": [
+        {
+            "id": "pelicula-001",
+            "titulo": "Big Buck Bunny",
+            "categoria": "Animacion",
+            "descripcion": "Cortometraje animado de Blender Foundation.",
+            "portada": "/img/big-buck-bunny.jpg",
+            "tipo_video": "hls",
+            "url_video": "/videos/pelicula1/index.m3u8",
+            "disponible": true
+        },
+        {
+            "id": "pelicula-002",
+            "titulo": "Caminandes: Gran Dillama",
+            "categoria": "Animacion",
+            "descripcion": "Cortometraje animado de Blender Foundation.",
+            "portada": "/img/caminandes.jpg",
+            "tipo_video": "hls",
+            "url_video": "/videos/pelicula3/index.m3u8",
+            "disponible": true
+        },
+        {
+            "id": "pelicula-003",
+            "titulo": "Interstellar",
+            "categoria": "Ciencia ficcion",
+            "descripcion": "Película incluida en el catálogo. Contenido audiovisual pendiente de incorporación.",
+            "portada": "/img/interstellar.jpg",
+            "tipo_video": "hls",
+            "url_video": "/videos/no-disponibles/pelicula-003/index.m3u8",
+            "disponible": false
+        },
+        {
+            "id": "pelicula-004",
+            "titulo": "Inception",
+            "categoria": "Ciencia ficcion",
+            "descripcion": "Película incluida en el catálogo. Contenido audiovisual pendiente de incorporación.",
+            "portada": "/img/inception.jpg",
+            "tipo_video": "hls",
+            "url_video": "/videos/no-disponibles/pelicula-004/index.m3u8",
+            "disponible": false
+        },
+        {
+            "id": "pelicula-005",
+            "titulo": "Coco",
+            "categoria": "Animacion",
+            "descripcion": "Película incluida en el catálogo. Contenido audiovisual pendiente de incorporación.",
+            "portada": "/img/coco.jpg",
+            "tipo_video": "hls",
+            "url_video": "/videos/no-disponibles/pelicula-005/index.m3u8",
+            "disponible": false
+        },
+        {
+            "id": "pelicula-006",
+            "titulo": "Toy Story",
+            "categoria": "Animacion",
+            "descripcion": "Película incluida en el catálogo. Contenido audiovisual pendiente de incorporación.",
+            "portada": "/img/toy-story.jpg",
+            "tipo_video": "hls",
+            "url_video": "/videos/no-disponibles/pelicula-006/index.m3u8",
+            "disponible": false
+        },
+        {
+            "id": "pelicula-007",
+            "titulo": "Jurassic Park",
+            "categoria": "Aventura",
+            "descripcion": "Película incluida en el catálogo. Contenido audiovisual pendiente de incorporación.",
+            "portada": "/img/jurassic-park.jpg",
+            "tipo_video": "hls",
+            "url_video": "/videos/no-disponibles/pelicula-007/index.m3u8",
+            "disponible": false
+        },
+        {
+            "id": "pelicula-008",
+            "titulo": "Avatar",
+            "categoria": "Ciencia ficcion",
+            "descripcion": "Película incluida en el catálogo. Contenido audiovisual pendiente de incorporación.",
+            "portada": "/img/avatar.jpg",
+            "tipo_video": "hls",
+            "url_video": "/videos/no-disponibles/pelicula-008/index.m3u8",
+            "disponible": false
+        },
+        {
+            "id": "pelicula-009",
+            "titulo": "El rey leon",
+            "categoria": "Animacion",
+            "descripcion": "Película incluida en el catálogo. Contenido audiovisual pendiente de incorporación.",
+            "portada": "/img/rey-leon.jpg",
+            "tipo_video": "hls",
+            "url_video": "/videos/no-disponibles/pelicula-009/index.m3u8",
+            "disponible": false
+        },
+        {
+            "id": "pelicula-010",
+            "titulo": "Spider-Man: Un nuevo universo",
+            "categoria": "Animacion",
+            "descripcion": "Película incluida en el catálogo. Contenido audiovisual pendiente de incorporación.",
+            "portada": "/img/spider-man.jpg",
+            "tipo_video": "hls",
+            "url_video": "/videos/no-disponibles/pelicula-010/index.m3u8",
+            "disponible": false
+        }
+    ]
+}

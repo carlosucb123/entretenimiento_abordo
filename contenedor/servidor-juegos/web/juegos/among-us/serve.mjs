@@ -1,0 +1,63 @@
+
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const port = Number(process.env.PORT || 8123);
+
+const mime = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.gif': 'image/gif',
+  '.png': 'image/png',
+  '.wav': 'audio/wav',
+  '.mp3': 'audio/mpeg',
+  '.svg': 'image/svg+xml',
+  '.flac': 'audio/flac',
+  '.ogg': 'audio/ogg',
+  '.ttf': 'font/ttf'
+};
+
+http.createServer((req, res) => {
+  let file = path.resolve(
+    root,
+    '.' + decodeURIComponent(
+      new URL(req.url, 'http://localhost').pathname
+    )
+  );
+
+  if (!file.startsWith(root + path.sep) && file !== root) {
+    res.writeHead(403);
+    res.end();
+    return;
+  }
+
+  if (file === root || file.endsWith(path.sep)) {
+    file = path.join(file, 'index.html');
+  }
+
+  fs.stat(file, (e, s) => {
+    if (e || !s.isFile()) {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    }
+
+    res.writeHead(200, {
+      'Content-Type': mime[path.extname(file)] || 'application/octet-stream',
+      'Cache-Control': 'no-cache'
+    });
+
+    fs.createReadStream(file).pipe(res);
+  });
+
+}).listen(port, '0.0.0.0', () => {
+  console.log(`Among Us funcionando en el puerto ${port}`);
+  console.log(`Local: http://127.0.0.1:${port}`);
+});
+

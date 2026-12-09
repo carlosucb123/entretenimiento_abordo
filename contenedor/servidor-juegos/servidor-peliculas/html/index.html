@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entretenimiento a Bordo - Películas</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<style>
+body {
+    font-family: Arial;
+    background: #111827;
+    color: white;
+    margin: 30px;
+}
+h1 { color: #38bdf8; }
+.peliculas {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.card {
+    background: #1f2937;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+}
+button {
+    background: #0284c7;
+    color: white;
+    border: 0;
+    padding: 10px;
+    cursor: pointer;
+}
+video {
+    width: 100%;
+    margin-top: 20px;
+}
+#error {
+    color: #f87171;
+}
+</style>
+</head>
+<body>
+
+<h1>Entretenimiento a Bordo</h1>
+<h2>Catálogo de películas</h2>
+
+<div class="peliculas">
+
+    <div class="card">
+        <h3>Big Buck Bunny</h3>
+        <p>Cortometraje animado disponible</p>
+        <button onclick="reproducir('videos/pelicula1/index.m3u8')">
+            Reproducir
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>Aventura en 720p</h3>
+        <p>Video disponible en calidad HD</p>
+        <button onclick="reproducir('videos/pelicula2/index.m3u8')">
+            Reproducir
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>Caminandes: Gran Dillama</h3>
+        <p>Cortometraje animado en Full HD</p>
+        <button onclick="reproducir('videos/pelicula3/index.m3u8')">
+            Reproducir
+        </button>
+    </div>
+
+</div>
+
+<video id="video" controls></video>
+<p id="error"></p>
+
+<script>
+const video = document.getElementById('video');
+const mensaje = document.getElementById('error');
+let hls = null;
+
+function reproducir(url) {
+    mensaje.textContent = "";
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+
+    if (hls) {
+        hls.destroy();
+        hls = null;
+    }
+
+    if (Hls.isSupported()) {
+        hls = new Hls();
+        hls.loadSource(url);
+        hls.attachMedia(video);
+
+        hls.on(Hls.Events.ERROR, function(event, data) {
+            if (data.fatal) {
+                mensaje.textContent =
+                    "Error: no se pudo cargar o reproducir esta película.";
+                hls.destroy();
+                hls = null;
+            }
+        });
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = url;
+        video.onerror = function() {
+            mensaje.textContent = "Error: película no disponible.";
+        };
+    } else {
+        mensaje.textContent =
+            "Este navegador no admite reproducción HLS.";
+    }
+}
+</script>
+
+</body>
+</html>

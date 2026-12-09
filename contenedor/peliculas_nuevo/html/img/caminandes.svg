@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+    <rect width="600" height="900" fill="#87502e"/>
+    <circle cx="300" cy="330" r="170" fill="#ffd18a" opacity="0.18"/>
+    <path d="M230 250 L230 450 L400 350 Z" fill="#ffd18a" opacity="0.85"/>
+    <text x="300" y="650" font-family="Arial" font-size="34" font-weight="bold" fill="white" text-anchor="middle">CAMINANDES</text>
+    <text x="300" y="710" font-family="Arial" font-size="22" fill="#ffd18a" text-anchor="middle">ENTRETENIMIENTO A BORDO</text>
+    </svg>

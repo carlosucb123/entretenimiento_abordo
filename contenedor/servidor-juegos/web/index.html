@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entretenimiento Abordo - Game Center</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #172554;
+            text-align: center;
+            padding: 35px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .juegos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 280px));
+            justify-content: center;
+            gap: 25px;
+            padding: 40px 20px;
+        }
+
+        .tarjeta {
+            background: #243247;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .tarjeta h2 {
+            font-size: 21px;
+        }
+
+        .tarjeta a {
+            display: block;
+            background: #16a34a;
+            color: white;
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .tarjeta a:hover {
+            background: #15803d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🎮 GAME CENTER</h1>
+        <p>Entretenimiento Abordo</p>
+        <p>Selecciona tu videojuego favorito</p>
+    </header>
+
+    <main class="juegos">
+
+        <section class="tarjeta">
+            <h2>🌻 Plants vs. Zombies</h2>
+            <p>Estrategia y defensa.</p>
+            <a href="/juegos/pvz/">JUGAR</a>
+        </section>
+
+        <section class="tarjeta">
+            <h2>🐦 Angry Birds</h2>
+            <p>Arcade y física.</p>
+            <a href="/juegos/angry-birds/">JUGAR</a>
+        </section>
+
+        <section class="tarjeta">
+            <h2>🔢 2048 Clásico</h2>
+            <p>Rompecabezas y lógica.</p>
+            <a href="/juegos/2048/">JUGAR</a>
+        </section>
+
+        <section class="tarjeta">
+            <h2>👾 Pac-Man</h2>
+            <p>Arcade y reflejos.</p>
+            <a href="/juegos/pacman/">JUGAR</a>
+        </section>
+
+    </main>
+
+</body>
+</html>

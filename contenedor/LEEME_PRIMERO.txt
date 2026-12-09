@@ -1,0 +1,20 @@
+PROYECTO DE ENTRETENIMIENTO A BORDO
+
+CONTENIDO:
+- api: backend FastAPI.
+- entretenimiento_abordo: configuración PostgreSQL.
+- servidor-juegos: servidores web, juegos, películas y música.
+- peliculas_nuevo: proyecto alternativo de películas.
+- base_datos: respaldo SQL PostgreSQL.
+
+IMPORTANTE:
+1. Configurar los archivos .env a partir de los .env.example.
+2. No utilizar las credenciales del servidor original.
+3. Instalar Docker y Docker Compose.
+4. Restaurar base_datos/base_datos.sql en PostgreSQL.
+5. Instalar dependencias de la API usando requirements.txt.
+6. Revisar los puertos antes de iniciar los contenedores.
+
+El código Flutter completo debe incorporarse por separado:
+no estaba presente en la carpeta entretenimiento_abordo
+del Ubuntu original.

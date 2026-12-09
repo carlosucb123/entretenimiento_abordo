@@ -1,0 +1,8 @@
+.env
+*.key
+*.pem
+*.vdi
+*.iso
+config/
+cache/
+mp3/

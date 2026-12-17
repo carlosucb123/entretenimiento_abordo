@@ -9,6 +9,7 @@ import jwt
 import psycopg
 
 from dotenv import load_dotenv
+from fastapi.responses import FileResponse
 from fastapi import (
     FastAPI,
     Depends,
@@ -161,6 +162,88 @@ WHERE id_tecnico = %s
         )
 
 
+
+def crear_token_pasajero(pasajero):
+    ahora = datetime.now(timezone.utc)
+
+    datos = {
+        "sub": str(pasajero["id_pasajero"]),
+        "nombre": pasajero["nombre"],
+        "tipo": "pasajero",
+        "iat": ahora,
+        "exp": ahora + timedelta(minutes=JWT_EXPIRE_MINUTES),
+    }
+
+    return jwt.encode(datos, JWT_SECRET, algorithm=JWT_ALGORITHM)
+
+
+def obtener_usuario_musica(
+    credenciales: HTTPAuthorizationCredentials = Depends(security)
+):
+    try:
+        datos = jwt.decode(
+            credenciales.credentials,
+            JWT_SECRET,
+            algorithms=[JWT_ALGORITHM]
+        )
+
+        identificador = int(datos["sub"])
+        tipo = datos.get("tipo")
+
+        with obtener_conexion() as conn:
+            with conn.cursor() as cur:
+
+                if tipo == "pasajero":
+                    cur.execute("""
+                        SELECT id_pasajero, nombre, activo
+                        FROM usuarios_pasajeros
+                        WHERE id_pasajero = %s
+                    """, (identificador,))
+
+                    usuario = cur.fetchone()
+
+                    if not usuario or not usuario["activo"]:
+                        raise HTTPException(
+                            status_code=401,
+                            detail="Pasajero inactivo o inexistente"
+                        )
+
+                    return {
+                        "tipo": "pasajero",
+                        "id": usuario["id_pasajero"],
+                        "nombre": usuario["nombre"]
+                    }
+
+                cur.execute("""
+                    SELECT id_tecnico, nombre, activo
+                    FROM tecnicos_mantenimiento
+                    WHERE id_tecnico = %s
+                """, (identificador,))
+
+                usuario = cur.fetchone()
+
+                if not usuario or not usuario["activo"]:
+                    raise HTTPException(
+                        status_code=401,
+                        detail="Técnico inactivo o inexistente"
+                    )
+
+                return {
+                    "tipo": "tecnico",
+                    "id": usuario["id_tecnico"],
+                    "nombre": usuario["nombre"]
+                }
+
+    except HTTPException:
+        raise
+
+    except (jwt.InvalidTokenError, ValueError, KeyError, TypeError):
+        raise HTTPException(
+            status_code=401,
+            detail="Token inválido o vencido"
+        )
+
+
 # --------------------------------------------------
 # RUTAS GENERALES
 # --------------------------------------------------
@@ -298,8 +381,12 @@ def login_pasajero(datos: LoginPasajero):
                 detail="Datos incorrectos o pasajero no registrado"
             )
 
+        token = crear_token_pasajero(pasajero)
+
         return {
             "mensaje": "Acceso autorizado",
+            "access_token": token,
+            "token_type": "bearer",
             "pasajero": {
                 "id_pasajero": pasajero["id_pasajero"],
                 "nombre": pasajero["nombre"]
@@ -728,7 +815,7 @@ def actualizar_perfil_tecnico(
 
 @app.get("/catalogos/juegos")
 def consultar_juegos(
-    tecnico=Depends(obtener_tecnico_actual)
+    usuario=Depends(obtener_usuario_musica)
 ):
     with obtener_conexion() as conn:
         with conn.cursor() as cur:
@@ -754,7 +841,7 @@ def consultar_juegos(
 # CATALOGO DE MUSICAS
 # --------------------------------------------------
 @app.get("/catalogos/musicas")
-def consultar_musicas(tecnico=Depends(obtener_tecnico_actual)):
+def consultar_musicas(usuario=Depends(obtener_usuario_musica)):
     carpeta_mp3 = (
         Path.home() / "servidor-juegos/servidor-musica/mp3"
     )
@@ -795,6 +882,68 @@ def consultar_musicas(tecnico=Depends(obtener_tecnico_actual)):
         "total": len(musicas),
         "musicas": musicas
     }
+
+@app.get("/Audio/{id_externo}/stream")
+def reproducir_musica(
+    id_externo: str,
+    usuario=Depends(obtener_usuario_musica)
+):
+    import re
+
+    if not re.fullmatch(r"[a-fA-F0-9]{32}", id_externo):
+        raise HTTPException(
+            status_code=400,
+            detail="Identificador de música inválido"
+        )
+
+    with obtener_conexion() as conn:
+        with conn.cursor() as cur:
+            cur.execute("""
+                SELECT archivo_mp3
+                FROM "musicas_RUBY"
+                WHERE id_externo = %s
+                  AND activo = TRUE
+                LIMIT 1
+            """, (id_externo,))
+
+            musica = cur.fetchone()
+
+    if not musica or not musica["archivo_mp3"]:
+        raise HTTPException(
+            status_code=404,
+            detail="Canción no encontrada"
+        )
+
+    nombre_archivo = musica["archivo_mp3"]
+
+    if (
+        Path(nombre_archivo).name != nombre_archivo
+        or Path(nombre_archivo).suffix.lower() != ".mp3"
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Nombre de archivo no válido"
+        )
+
+    carpeta_mp3 = Path.home() / "servidor-juegos/servidor-musica/mp3"
+    archivo_mp3 = carpeta_mp3 / nombre_archivo
+
+    if not archivo_mp3.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="Archivo MP3 no disponible"
+        )
+
+    return FileResponse(
+        path=archivo_mp3,
+        media_type="audio/mpeg",
+        headers={
+            "Accept-Ranges": "bytes",
+            "Cache-Control": "no-store"
+        }
+    )
+
+
 # --------------------------------------------------
 # REGISTRAR MUSICA
 # --------------------------------------------------

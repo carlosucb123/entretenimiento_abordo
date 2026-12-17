@@ -17,16 +17,12 @@ class PeliculasPantalla extends StatefulWidget {
 class _PeliculasPantallaState extends State<PeliculasPantalla> {
   late Future<List<Pelicula>> _futuroPeliculas;
 
-  final TextEditingController _buscadorController =
-      TextEditingController();
-
-  String _busqueda = '';
   String _categoriaSeleccionada = 'Todas';
 
   @override
   void initState() {
     super.initState();
-    _cargarPeliculas();
+    _futuroPeliculas = PeliculasApi.obtenerPeliculas();
   }
 
   void _cargarPeliculas() {
@@ -47,26 +43,17 @@ class _PeliculasPantallaState extends State<PeliculasPantalla> {
     return ['Todas', ...categorias];
   }
 
-  List<Pelicula> _filtrarPeliculas(
+  List<Pelicula> _filtrarPorCategoria(
     List<Pelicula> peliculas,
   ) {
+    if (_categoriaSeleccionada == 'Todas') {
+      return peliculas;
+    }
+
     return peliculas.where((pelicula) {
-      final coincideBusqueda = pelicula.titulo
-          .toLowerCase()
-          .contains(_busqueda.toLowerCase());
-
-      final coincideCategoria =
-          _categoriaSeleccionada == 'Todas' ||
-              pelicula.categoria == _categoriaSeleccionada;
-
-      return coincideBusqueda && coincideCategoria;
+      return pelicula.categoria.trim() ==
+          _categoriaSeleccionada;
     }).toList();
-  }
-
-  @override
-  void dispose() {
-    _buscadorController.dispose();
-    super.dispose();
   }
 
   @override
@@ -119,30 +106,11 @@ class _PeliculasPantallaState extends State<PeliculasPantalla> {
           }
 
           final categorias = _obtenerCategorias(peliculas);
-          final filtradas = _filtrarPeliculas(peliculas);
+          final filtradas = _filtrarPorCategoria(peliculas);
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  16,
-                  10,
-                  16,
-                  14,
-                ),
-                child: TextField(
-                  controller: _buscadorController,
-                  style: const TextStyle(color: Colors.white),
-                  decoration: EstilosPeliculas.buscador(),
-                  onChanged: (valor) {
-                    setState(() {
-                      _busqueda = valor;
-                    });
-                  },
-                ),
-              ),
-
               SizedBox(
                 height: 45,
                 child: ListView.builder(
@@ -153,6 +121,7 @@ class _PeliculasPantallaState extends State<PeliculasPantalla> {
                   itemCount: categorias.length,
                   itemBuilder: (context, index) {
                     final categoria = categorias[index];
+
                     final seleccionada =
                         categoria == _categoriaSeleccionada;
 
@@ -198,7 +167,7 @@ class _PeliculasPantallaState extends State<PeliculasPantalla> {
               Expanded(
                 child: filtradas.isEmpty
                     ? _mensajeVacio(
-                        'No se encontraron películas.',
+                        'No hay películas en esta categoría.',
                       )
                     : GridView.builder(
                         padding: const EdgeInsets.fromLTRB(
@@ -312,7 +281,9 @@ class _PeliculasPantallaState extends State<PeliculasPantalla> {
                             ? EstilosPeliculas.disponible
                             : Colors.orange,
                       ),
+
                       const SizedBox(width: 5),
+
                       Expanded(
                         child: Text(
                           pelicula.tieneVideoDisponible
@@ -408,4 +379,3 @@ class _PeliculasPantallaState extends State<PeliculasPantalla> {
     );
   }
 }
-

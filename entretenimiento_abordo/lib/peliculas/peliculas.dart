@@ -14,7 +14,7 @@ class Pelicula {
   final bool trailerDisponible;
 
   static const String servidorMultimedia =
-      'http://192.168.184.11:8080';
+      'http://192.168.50.73:8080';
 
   Pelicula({
     required this.idPelicula,

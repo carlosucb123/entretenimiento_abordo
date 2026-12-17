@@ -17,3 +17,64 @@ carnet_identidad: 70000999
 
 
 activo: true
+flutter analyze
+para el kuma http://192.168.184.11:3001/dashboard/6
+
+admin
+XYZ_abc
+uvicorn+++++++
+sudo journalctl -u entretenimiento-api -f -o cat
+----------------
+sudo systemctl start dnsmasq
+
+sudo systemctl status dnsmasq --no-pager
+
+/*/*/*/*/*/*/*/*
+#correctamente
+sudo docker stop servidor-musica-web jellyfin_musica
+sudo docker update --restart=no servidor-musica-web jellyfin_musica
+
+
+# JUEGOS
+sudo docker stop game-center
+sudo docker update --restart=no game-center
+
+# PELICULAS
+sudo docker stop servidor-peliculas
+sudo docker update --restart=no servidor-peliculas
+
+# AMONG US
+sudo docker stop among-us
+sudo docker update --restart=no among-us
+
+# UPTIME KUMA
+sudo docker stop uptime-kuma
+sudo docker update --restart=no uptime-kuma
+
+# BASE DE DATOS
+sudo docker stop entretenimiento-db
+sudo docker update --restart=no entretenimiento-db
+
+/*/*/*/*/
+Comprobar que todos están detenidos
+sudo docker ps -a
+/*/*/*/*/*/*/*/*/*/*/
+# BASE DE DATOS
+sudo docker start entretenimiento-db
+
+# MUSICA
+sudo docker start servidor-musica-web jellyfin_musica
+# JELLYFIN
+sudo docker start jellyfin_musica
+
+# JUEGOS
+sudo docker start game-center
+
+# PELICULAS
+sudo docker start servidor-peliculas
+
+# AMONG US
+sudo docker start among-us
+
+# UPTIME KUMA
+sudo docker start uptime-kuma

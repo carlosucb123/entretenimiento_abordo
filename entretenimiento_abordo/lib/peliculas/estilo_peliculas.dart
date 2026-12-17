@@ -10,40 +10,6 @@ class EstilosPeliculas {
   static const Color disponible = Color(0xFF22C55E);
   static const Color noDisponible = Color(0xFFEF4444);
 
-  static InputDecoration buscador() {
-    return InputDecoration(
-      hintText: 'Buscar una película...',
-      hintStyle: const TextStyle(
-        color: textoSecundario,
-      ),
-      prefixIcon: const Icon(
-        Icons.search,
-        color: primario,
-      ),
-      filled: true,
-      fillColor: tarjeta,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 18,
-        vertical: 15,
-      ),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide.none,
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide.none,
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(
-          color: primario,
-          width: 1.5,
-        ),
-      ),
-    );
-  }
-
   static const TextStyle titulo = TextStyle(
     color: texto,
     fontSize: 22,

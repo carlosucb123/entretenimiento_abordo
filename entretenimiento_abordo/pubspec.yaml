@@ -8,6 +8,7 @@ environment:
   sdk: ^3.13.5
 
 dependencies:
+  audioplayers: ^6.8.1
   flutter:
     sdk: flutter
   http: ^1.6.0
@@ -18,6 +19,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
 
+
 flutter:
   uses-material-design: true
 
@@ -25,4 +27,17 @@ flutter:
     - images_entretenimiento_abordo/image 1.png
     - images_entretenimiento_abordo/logo.png
     - images_entretenimiento_abordo/logo_2.png
+
+    - "Imagenes Inicio/comida/apiypastel.jpeg"
+    - "Imagenes Inicio/comida/cu;ape.jpeg"
+    - "Imagenes Inicio/comida/salteña.jpeg"
+
+    - "Imagenes Inicio/curiosidades/canavalpotosi.jpg"
+    - "Imagenes Inicio/curiosidades/iglesiacoroico.jpeg"
+    - "Imagenes Inicio/curiosidades/miteleferico.jpeg"
+
+    - "Imagenes Inicio/lugares/coroico.jpeg"
+    - "Imagenes Inicio/lugares/lagotiticaca.jpeg"
+    - "Imagenes Inicio/lugares/salar uyuni.jpeg"
+    - "Imagenes Inicio/lugares/valledelaluna.jpeg"
 

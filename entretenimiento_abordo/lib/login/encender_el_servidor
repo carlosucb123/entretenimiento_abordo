@@ -1,0 +1,48 @@
+ssh carlos-ucb-2@127.0.0.1 -p 2222
+
+
+2. Comprobar que Docker esté funcionando
+Ejecuta:
+sudo systemctl status docker
+Si Docker está detenido, ejecuta:
+sudo systemctl start docker
+Para que se inicie automáticamente con Ubuntu:
+sudo systemctl enable docker
+3. Comprobar los contenedores Docker
+Ejecuta:
+sudo docker ps -a
+
+4. Encender los contenedores
+Para iniciar los servicios manualmente utilizamos:
+sudo docker start entretenimiento-db
+sudo docker start servidor-peliculas
+sudo docker start servidor-musica-web
+sudo docker start game-center
+sudo docker start jellyfin_musica
+sudo docker start among-us
+
+
+Comprobamos nuevamente:
+sudo docker ps
+
+
+Los contenedores deben aparecer con el estado Up.
+5. Ingresar a la carpeta de la API
+La API está desarrollada con Python y FastAPI.
+
+Ingresamos a su directorio:
+cd ~/api
+
+
+6. Activar el entorno virtual de Python
+Ejecutamos:
+source .venv/bin/activate
+
+
+Cuando aparece (.venv) al principio de la terminal, significa que el entorno virtual está activado.
+7. Iniciar el servidor FastAPI
+Ejecutamos:
+uvicorn main_tecnicos:app --host 0.0.0.0 --port 8001   /*/*/*/*/*/*/
+
+
+Obtuvimos esta respuesta:

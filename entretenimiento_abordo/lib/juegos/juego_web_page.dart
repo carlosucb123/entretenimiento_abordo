@@ -4,14 +4,16 @@ import 'dart:ui_web' as ui_web;
 
 import 'package:flutter/material.dart';
 
+import 'package:entretenimiento_abordo/estilos_importante/estilo_colores_letras.dart';
+
 class JuegoWebPage extends StatefulWidget {
   final String titulo;
-  final String urlJuego;
+  final String url;
 
   const JuegoWebPage({
     super.key,
     required this.titulo,
-    required this.urlJuego,
+    required this.url,
   });
 
   @override
@@ -27,15 +29,15 @@ class _JuegoWebPageState extends State<JuegoWebPage> {
   void initState() {
     super.initState();
 
-    // Cada juego tendrá un identificador único para su iframe.
-    _viewType = 'juego-web-${_contadorVistas++}';
+    _contadorVistas++;
+    _viewType = 'juego-web-view-$_contadorVistas';
 
     ui_web.platformViewRegistry.registerViewFactory(
       _viewType,
       (int viewId) {
         final iframe = html.IFrameElement()
-          ..src = widget.urlJuego
-          ..style.border = '0'
+          ..src = widget.url
+          ..style.border = 'none'
           ..style.width = '100%'
           ..style.height = '100%'
           ..allowFullscreen = true
@@ -49,21 +51,31 @@ class _JuegoWebPageState extends State<JuegoWebPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: EstilosColores.fondo,
       appBar: AppBar(
-        title: Text(widget.titulo),
-        centerTitle: true,
+        backgroundColor: EstilosColores.fondoSecundario,
+        foregroundColor: EstilosColores.textoBlanco,
+        title: Text(
+          widget.titulo,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         leading: IconButton(
+          tooltip: 'Volver al catálogo',
           icon: const Icon(Icons.arrow_back),
-          tooltip: 'Volver a Juegos',
           onPressed: () {
             Navigator.pop(context);
           },
         ),
       ),
-      body: SizedBox.expand(
-        child: HtmlElementView(
-          viewType: _viewType,
-        ),
+      body: Column(
+        children: [
+          Expanded(
+            child: HtmlElementView(
+              viewType: _viewType,
+            ),
+          ),
+        ],
       ),
     );
   }

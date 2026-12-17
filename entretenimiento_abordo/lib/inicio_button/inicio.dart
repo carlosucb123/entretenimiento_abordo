@@ -1,5 +1,8 @@
-import 'package:entretenimiento_abordo/inicio_button/inicio_styles.dart';
+
 import 'package:flutter/material.dart';
+
+import 'package:entretenimiento_abordo/inicio_button/inicio_styles.dart';
+import 'package:entretenimiento_abordo/inicio_button/iniciocuriosidades.dart';
 import 'package:entretenimiento_abordo/estilos_importante/estilos_colores.dart';
 import 'package:entretenimiento_abordo/estilos_importante/estilo_colores_letras.dart';
 
@@ -22,15 +25,18 @@ class InicioServicio extends StatelessWidget {
       height: double.infinity,
       color: EstilosColores.fondo,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 30),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 40,
+          vertical: 30,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // 1. BANNER DE BIENVENIDA Y VERSIÓN DEL SISTEMA
+            // 1. BANNER PRINCIPAL
             _buildBannerPrincipal(),
             const SizedBox(height: 32),
 
-            // 2. ACTUALIZACIONES DEL CATÁLOGO (AÑO DE ACTUALIZACIÓN)
+            // 2. ACTUALIZACIONES DEL CATÁLOGO
             Text(
               'Actualizaciones del Catálogo Multimedia',
               style: EstiloColoresLetras.titulo.copyWith(fontSize: 22),
@@ -41,24 +47,15 @@ class InicioServicio extends StatelessWidget {
               style: EstiloColoresLetras.descripcion,
             ),
             const SizedBox(height: 18),
+
             _buildSeccionActualizaciones(),
             const SizedBox(height: 36),
 
-            // 3. CURIOSIDADES, ZONAS TURÍSTICAS Y RESTAURANTES
-            Text(
-              'Guía de Ruta: Turismo, Gastronomía y Curiosidades',
-              style: EstiloColoresLetras.titulo.copyWith(fontSize: 22),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              'Lugares imperdibles, sabores locales y datos curiosos de la región',
-              style: EstiloColoresLetras.descripcion,
-            ),
-            const SizedBox(height: 18),
-            _buildSeccionTurismo(),
+            // 3. TURISMO, GASTRONOMÍA Y CURIOSIDADES
+            const InicioCuriosidades(),
             const SizedBox(height: 36),
 
-            // 4. QUÉ HACER EN CASO DE EMERGENCIA O IMPREVISTOS
+            // 4. SEGURIDAD Y EMERGENCIAS
             Text(
               'Seguridad y Asistencia a Bordo',
               style: EstiloColoresLetras.titulo.copyWith(fontSize: 22),
@@ -69,6 +66,7 @@ class InicioServicio extends StatelessWidget {
               style: EstiloColoresLetras.descripcion,
             ),
             const SizedBox(height: 18),
+
             _buildSeccionEmergencias(),
             const SizedBox(height: 20),
           ],
@@ -76,6 +74,10 @@ class InicioServicio extends StatelessWidget {
       ),
     );
   }
+
+  // --------------------------------------------------
+  // BANNER PRINCIPAL
+  // --------------------------------------------------
 
   Widget _buildBannerPrincipal() {
     return Container(
@@ -107,7 +109,9 @@ class InicioServicio extends StatelessWidget {
                 const SizedBox(height: 14),
                 Text(
                   'Bienvenido a Entretenimiento a Bordo',
-                  style: EstiloColoresLetras.titulo.copyWith(fontSize: 26),
+                  style: EstiloColoresLetras.titulo.copyWith(
+                    fontSize: 26,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -136,30 +140,38 @@ class InicioServicio extends StatelessWidget {
     );
   }
 
+  // --------------------------------------------------
+  // ACTUALIZACIONES MULTIMEDIA
+  // --------------------------------------------------
+
   Widget _buildSeccionActualizaciones() {
     return LayoutBuilder(
       builder: (context, constraints) {
         final bool esPantallaPequena = constraints.maxWidth < 800;
+
         final tarjetas = [
           TarjetaActualizacion(
             icono: Icons.movie_filter_rounded,
             titulo: 'Películas y Estrenos',
             anioActualizacion: 'Actualizado 2026',
-            detalle: 'Catálogo Full HD con estrenos recientes, ciencia ficción, drama y acción.',
+            detalle:
+                'Catálogo Full HD con estrenos recientes, ciencia ficción, drama y acción.',
             alPresionar: onIrPeliculas ?? () {},
           ),
           TarjetaActualizacion(
             icono: Icons.album_rounded,
             titulo: 'Música y Playlists',
             anioActualizacion: 'Actualizado 2026',
-            detalle: 'Éxitos del año, rock clásico, electrónica y sonidos andinos para el viaje.',
+            detalle:
+                'Éxitos del año, rock clásico, electrónica y sonidos andinos para el viaje.',
             alPresionar: onIrMusica ?? () {},
           ),
           TarjetaActualizacion(
             icono: Icons.sports_esports_rounded,
             titulo: 'Juegos WebGL',
             anioActualizacion: 'Versión 2026',
-            detalle: 'Juegos táctiles ligeros que corren directo en el navegador sin descargas.',
+            detalle:
+                'Juegos táctiles ligeros que corren directo en el navegador sin descargas.',
             alPresionar: onIrJuegos ?? () {},
           ),
         ];
@@ -167,10 +179,12 @@ class InicioServicio extends StatelessWidget {
         if (esPantallaPequena) {
           return Column(
             children: tarjetas
-                .map((t) => Padding(
-                      padding: const EdgeInsets.only(bottom: 16),
-                      child: t,
-                    ))
+                .map(
+                  (t) => Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: t,
+                  ),
+                )
                 .toList(),
           );
         }
@@ -188,78 +202,15 @@ class InicioServicio extends StatelessWidget {
     );
   }
 
-  Widget _buildSeccionTurismo() {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        int columnas = 3;
-        if (constraints.maxWidth < 700) {
-          columnas = 1;
-        } else if (constraints.maxWidth < 1050) {
-          columnas = 2;
-        }
-
-        final lugares = [
-          const TarjetaGuiaLocal(
-            categoria: 'Zona Turística',
-            titulo: 'Valle de la Luna y Miradores',
-            descripcion:
-                'Formaciones geológicas únicas esculpidas por la erosión a pocos minutos del centro urbano, ideales para recorridos fotográficos.',
-            datoCurioso:
-                'Dato curioso: Neil Armstrong visitó este lugar y comentó que le recordaba al paisaje lunar.',
-            imagen: 'images_entretenimiento_abordo/turismo_valle.jpg',
-          ),
-          const TarjetaGuiaLocal(
-            categoria: 'Restaurante Recomendado',
-            titulo: 'Gastronomía Tradicional de Altura',
-            descripcion:
-                'Prueba platos típicos como el fricasé, chairo paceño, salteñas por la mañana y api con pastel en mercados y restaurantes tradicionales.',
-            datoCurioso:
-                'Dato curioso: A más de 3.600 m s. n. m., el agua hierve alrededor de los 88 °C, lo que cambia los tiempos de cocción.',
-            imagen: 'images_entretenimiento_abordo/restaurante_local.jpg',
-          ),
-          const TarjetaGuiaLocal(
-            categoria: 'Curiosidad de la Zona',
-            titulo: 'Teleféricos y Arquitectura Andina',
-            descripcion:
-                'La red de transporte por cable más extensa del mundo conecta distintos puntos de la ciudad ofreciendo vistas panorámicas de la cordillera.',
-            datoCurioso:
-                'Dato curioso: Cada línea de teleférico lleva un color inspirado en la bandera tricolor y la wiphala.',
-            imagen: 'images_entretenimiento_abordo/curiosidad_teleferico.jpg',
-          ),
-        ];
-
-        if (columnas == 1) {
-          return Column(
-            children: lugares
-                .map((l) => Padding(
-                      padding: const EdgeInsets.only(bottom: 18),
-                      child: l,
-                    ))
-                .toList(),
-          );
-        }
-
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: List.generate(lugares.length, (index) {
-            return Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(
-                  right: index < lugares.length - 1 ? 20 : 0,
-                ),
-                child: lugares[index],
-              ),
-            );
-          }),
-        );
-      },
-    );
-  }
+  // --------------------------------------------------
+  // SEGURIDAD Y EMERGENCIAS
+  // --------------------------------------------------
 
   Widget _buildSeccionEmergencias() {
     return LayoutBuilder(
       builder: (context, constraints) {
         final bool unaColumna = constraints.maxWidth < 850;
+
         final protocolos = [
           const TarjetaProtocolo(
             icono: Icons.health_and_safety_rounded,
@@ -292,10 +243,12 @@ class InicioServicio extends StatelessWidget {
         if (unaColumna) {
           return Column(
             children: protocolos
-                .map((p) => Padding(
-                      padding: const EdgeInsets.only(bottom: 14),
-                      child: p,
-                    ))
+                .map(
+                  (p) => Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: p,
+                  ),
+                )
                 .toList(),
           );
         }

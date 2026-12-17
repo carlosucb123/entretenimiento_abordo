@@ -1,4 +1,6 @@
 ssh -p 2222 carlos-ucb-2@127.0.0.1
+
+
 para ver los servicios de docker 
 carlos-ucb-2@telecomunicaciones-tel332:~/servidor-juegos$ docker compose ps
 NAME          IMAGE            COMMAND                  SERVICE       CREATED         STATUS         PORTS

@@ -6,7 +6,7 @@ import 'peliculas.dart';
 
 class PeliculasApi {
   static const String urlBase =
-      'http://192.168.184.11:8001';
+      'http://192.168.50.73:8001';
 
   static const String endpoint =
       '/publico/catalogos/peliculas';
